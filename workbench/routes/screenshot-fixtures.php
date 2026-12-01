@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Capell\ExceptionReports\Data\ExceptionReportData;
 use Capell\ExceptionReports\Mail\UnhandledExceptionReported;
+use Capell\ScreenshotFixtures\FixtureState;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
 
@@ -11,15 +12,8 @@ use Illuminate\Support\Facades\Route;
 // Renders the package's own mailable, through its sanitiser and Markdown view,
 // for a representative checkout failure so the capture shows the real email.
 Route::get('/screenshot-fixtures/exception-reports/email', static function (): Response {
-    $configuredPath = getenv('CAPELL_SCREENSHOT_APP_PATH');
-    abort_unless(
-        app()->environment(['local', 'testing'])
-            && in_array(getenv('CAPELL_SCREENSHOT_FIXTURE'), ['1', 'true', 'record-state'], true)
-            && is_string($configuredPath)
-            && realpath($configuredPath) !== false
-            && realpath($configuredPath) === realpath(base_path()),
-        404,
-    );
+    // FixtureState is the capture checkout's own class; an installed copy of the package has none, so it stays closed.
+    abort_unless(class_exists(FixtureState::class) && FixtureState::isSelectedRecordStateApplication(), 404);
 
     $mailable = new UnhandledExceptionReported(ExceptionReportData::from([
         'subject' => '[Northwind Studio] RuntimeException in route: checkout.store',
