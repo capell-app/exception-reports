@@ -12,7 +12,7 @@ Each email names the error, the file and line, and the environment. It names the
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/exception-reports).
 - **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/exception-reports).
-- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.79`, `laravel/framework ^12.61.1|^13.12.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-package-tools ^1.14.1`.
+- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.87`, `laravel/framework ^12.61.1|^13.12.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-package-tools ^1.14.1`.
 - **Install:** `composer require capell-app/exception-reports:@beta`.
 
 ## Quick Start
@@ -31,7 +31,7 @@ A typed report boundary and sanitizer keep request secrets out of queued payload
 
 ## Limits And Pitfalls
 
-- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.79`.
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.87`.
 - Run migrations before opening package resources or public routes.
 - Keep the host Laravel scheduler running so package-registered schedules can execute: `capell:exception-reports-prune (daily; package registered)`.
 
