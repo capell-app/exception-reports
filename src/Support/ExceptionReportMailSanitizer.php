@@ -186,11 +186,19 @@ final class ExceptionReportMailSanitizer
             $value,
         ) ?? '';
 
-        return preg_replace(
+        $value = preg_replace(
             '/\b((?:api[_-]?key|access[_-]?key|private[_-]?key|password|passwd|secret|session|signature|token)\s*[:=]\s*)[^\s,;&]+/i',
             '$1' . self::REDACTED,
             $value,
         ) ?? '';
+
+        // Query keys that carry a credential under a prefixed or shorthand name, such as
+        // ?key=, ?access_token= or ?client_secret=. Other values stay readable.
+        return preg_replace(
+            '/(?<=[?&;])((?:[\w-]*+(?<=key|token|secret|password|passwd|signature)|sig|auth|code|jwt)=)(?!\[redacted)[^&;\s#"<>]++/i',
+            '$1' . self::REDACTED,
+            $value,
+        ) ?? self::REDACTED;
     }
 
     /**

@@ -2,7 +2,7 @@
     "name": "capell-app/exception-reports",
     "description": "Email and webhook alerts for unhandled exceptions in Capell sites, with throttling for repeat errors.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "autoload": {
         "psr-4": {
             "Capell\\ExceptionReports\\": "src"

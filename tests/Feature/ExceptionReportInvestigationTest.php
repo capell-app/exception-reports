@@ -47,7 +47,7 @@ it('does not persist credentials in unmatched request URLs', function (): void {
     RecordExceptionReportAction::run(new RuntimeException('failure'), $request);
 
     $report = ExceptionReport::query()->latest('id')->firstOrFail();
-    expect($report->url)->not->toContain('private-feed-token', 'other-secret');
+    expect($report->url)->not->toContain('private-feed-token')->not->toContain('other-secret');
 });
 
 it('redacts URL paths and query values from notification context', function (): void {
@@ -56,7 +56,7 @@ it('redacts URL paths and query values from notification context', function (): 
         'message' => 'Request https://example.test/calendar/private-feed-token.ics?key=other-secret failed',
     ]);
 
-    expect($result['message'])->toContain('[redacted]')->not->toContain('private-feed-token', 'other-secret');
+    expect($result['message'])->toContain('[redacted]')->not->toContain('private-feed-token')->not->toContain('other-secret');
 });
 
 it('redacts URL credentials from reports sent to mail and webhooks', function (): void {
@@ -66,5 +66,5 @@ it('redacts URL credentials from reports sent to mail and webhooks', function ()
     ]);
 
     $encoded = json_encode($result, JSON_THROW_ON_ERROR);
-    expect($encoded)->toContain('[redacted]')->not->toContain('secret-bearer', 'secret-signature');
+    expect($encoded)->toContain('[redacted]')->not->toContain('secret-bearer')->not->toContain('secret-signature');
 });
